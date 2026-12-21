@@ -221,9 +221,9 @@ chapter(
 );
 chapter(
   7,
-  "Build Dued,<br><em>our first companion.</em>",
-  `<small class="round">A six-month proposal · 2027</small>
-  <p>We have a mini AI lab and basic electronics equipment. Funding would help us relocate it, add essential tools and technical support, then build and test Dued as our first desk-sized AI companion over six months.</p>
+  "Meet Dued.<br><em>31 March 2027.</em>",
+  `<small class="round">First prototype · Target reveal</small>
+  <p>Our goal is to unveil Dued’s first desk prototype on 31 March 2027, with an offline timer and a responsive head gesture. Funding would support the lab move, build and subsequent user testing.</p>
   <div class="closing-actions">
     <button id="open-terms" class="action" aria-haspopup="dialog" aria-describedby="code-help">View funding proposal &amp; roadmap <span aria-hidden="true">→</span></button>
     <div id="code-help">Explore the proposal or <a id="contact" href="mailto:priyanshbisht@gmail.com?subject=ERAATICS%20investor%20enquiry">contact Priyansh ↗</a></div>
