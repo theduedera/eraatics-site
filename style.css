@@ -253,6 +253,11 @@ header button {
     display: none;
   }
 }
+@media (max-width: 800px), (pointer: coarse) and (max-height: 600px) {
+  #chapterSplash {
+    display: none;
+  }
+}
 #progress {
   position: fixed;
   height: 2px;

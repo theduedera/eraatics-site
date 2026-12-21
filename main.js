@@ -278,9 +278,11 @@ sections.forEach((s) => {
 });
 const splash = $("#chapterSplash"),
   splashTitle = splash.querySelector("strong");
+const compactSplash = matchMedia("(max-width: 800px), (pointer: coarse) and (max-height: 600px)");
 let splashTimer;
+compactSplash.addEventListener("change", () => splash.classList.remove("show"));
 function triggerSplash(n) {
-  if (motion.matches || n <= 1) {
+  if (motion.matches || compactSplash.matches || n <= 1) {
     splash.classList.remove("show");
     return;
   }
