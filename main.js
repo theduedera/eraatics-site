@@ -36,7 +36,7 @@ $("#arrival").insertAdjacentHTML(
 );
 chapter(
   2,
-  "PRIYANSH<span>.</span>",
+  "PRIYANSH",
   `<div class="identity">Founder <b>/</b> 20 <b>/</b> India</div>
   <p class="mission">I want to build machines that people <em>grow attached to.</em></p>
   <p class="bio">I’m self-taught. I lead product design and software at ERAATICS. My co-founder, Hemant, leads our electronics experiments.</p>
@@ -54,19 +54,19 @@ chapter(
 const capabilities = [
   {
     label: "Learn",
-    title: "A little more familiar, over time.",
+    title: "A little more familiar, over time",
     copy: "The idea begins with personal memory: save a preference, then explore which details make a companion feel more attuned to you. Our first experiment is one setting kept on-device.",
     features: "Proposed · Personal memory · On-device first",
   },
   {
     label: "Connect",
-    title: "Digital moments, made physical.",
+    title: "Digital moments, made physical",
     copy: "A message or reminder could arrive as a small movement. Phone pairing is a future experiment, explored only after the standalone prototype works and permissions are clear.",
     features: "Research direction · Phone pairing · Expressive cues",
   },
   {
     label: "Entertain",
-    title: "Personality, expressed in motion.",
+    title: "Personality, expressed in motion",
     copy: "A glance, tilt or playful reaction could give a small machine its own character. We’d begin with one gesture; voice, conversation and games remain ideas to test.",
     features: "Proposed · One movement first · Voice & games later",
   },
@@ -139,7 +139,7 @@ const evidence = [
 ];
 chapter(
   4,
-  "People already<br>buy <em>robots.</em>",
+  "People already<br>buy <em>robots</em>",
   `<div class="demand-side">
      <h3>Could Dued earn a place in <em>everyday life?</em></h3>
      <p class="demand-intro">Products already span learning, play and companionship. We’re testing what a small, expressive robot adds for adult students in India—beyond any single surface.</p>
@@ -189,8 +189,8 @@ const directions = [
 ];
 chapter(
   5,
-  "ERAATICS<span>.</span>",
-  `<p class="brand-line">Engineering <em>companionship.</em></p>
+  "ERAATICS",
+  `<p class="brand-line">Engineering <em>companionship</em></p>
   <p class="brand-story">Dued is our concept for a miniature AI companion with expressive movement and personal memory. We’re an Indian robotics startup working toward a compact prototype with one saved preference and one responsive movement; our long-term ambition is a family of robots that can act as one.</p>
   <div id="directions" role="group" aria-label="Explore our research directions">
     ${directions.map(([name], i) => `<button aria-pressed="${i === 0}" aria-controls="direction-${i}">${name}</button>`).join('<span aria-hidden="true">/</span>')}
@@ -215,13 +215,13 @@ chapter(
   6,
   "What if they could<br><em>work together?</em>",
   `<p>Our long-term vision is for Dued and a family of small robots to share signals, coordinate and physically join into a larger form. The sequence is a concept animation; the system is not built.</p><small>Modular robotics · Long-term concept</small>`,
-  '<div class="relay"><small>Long-term concept</small><h3>Nine units. <em>One Dued.</em></h3></div>',
+  '<div class="relay"><small>Long-term concept</small><h3>Nine units, <em>one Dued</em></h3></div>',
   "render white",
   390,
 );
 chapter(
   7,
-  "Dued’s First<br>Prototype Launch.<br><em>31 March 2027.</em>",
+  "Dued’s First<br>Prototype Launch<br><em>31 March 2027</em>",
   `<small class="round">Target launch</small>
   <div class="closing-actions">
     <button id="open-terms" class="action" aria-haspopup="dialog" aria-describedby="code-help">View funding proposal &amp; roadmap <span aria-hidden="true">→</span></button>
@@ -562,7 +562,7 @@ $("#open-terms").onclick = async () => {
       <div class="proposal-head">
         <section class="proposal-stage">
           <small>Our current stage · Founder-reported</small>
-          <h2>We have a mini lab. Next, a prototype.</h2>
+          <h2>We have a mini lab. Next, a prototype</h2>
           <p>${data.currentStage}</p>
         </section>
         <section class="proposal-ask" aria-label="Proposed funding ask">
