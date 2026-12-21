@@ -1,4 +1,5 @@
 import { comparisons } from "./research.js";
+import { mountProjectNotes } from "./project-notes.js";
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)];
 const state = { mode: 0, rotation: 0, system: 0, started: 0, cue: 0 };
@@ -24,9 +25,9 @@ function chapter(n, title, body = "", visual = "", classes = "", length = 0) {
 }
 chapter(
   1,
-  `<h1>What if you could meet<br><em>yourself?</em></h1><h2>Meet Another<br><em>You</em></h2>`,
+  `<div class="hero-context"><strong>ERAATICS</strong><span>Indian robotics venture</span></div><h1>What if you could meet<br><em>yourself?</em></h1><h2>Meet Another<br><em>You</em></h2><p class="hero-description">Dued is our proposed personal AI companion. We’re at the pre-prototype stage.</p>`,
   "",
-  `<div class="beam"></div>`,
+  `<div class="beam"></div><small class="arrival-caption">Dued · Concept visualization</small>`,
   "render",
   145,
 );
@@ -46,7 +47,8 @@ chapter(
     <div><dt><b>03 /</b> Experience</dt><dd>Interaction design</dd></div>
   </dl>
   <div class="founder-vision">The vision</div>
-  <blockquote>“I want every Indian to own a personal robot, and India to be known for the intelligence it develops and the machines the world chooses to live with.”</blockquote>`,
+  <blockquote>“I want every Indian to own a personal robot, and India to be known for the intelligence it develops and the machines the world chooses to live with.”</blockquote>
+  <button class="notes-link" data-notes="founder" aria-haspopup="dialog">Founder journey &amp; team <span aria-hidden="true">↗</span></button>`,
   `<div class="portrait"><img loading="lazy" src="${import.meta.env.BASE_URL}priyansh.jpg" alt="Priyansh, founder of ERAATICS"><img loading="lazy" src="${import.meta.env.BASE_URL}visor.jpg" alt=""></div>`,
   "white",
   55,
@@ -55,8 +57,8 @@ const capabilities = [
   {
     label: "Learn",
     title: "A little more familiar, over time",
-    copy: "The idea begins with personal memory: save a preference, then explore which details make a companion feel more attuned to you. Our first experiment is one setting kept on-device.",
-    features: "Proposed · Personal memory · On-device first",
+    copy: "Personal memory could help Dued recall a chosen preference. We’d explore what to remember and how people can change it. This is a future research direction.",
+    features: "Proposed · Personal memory · User control",
   },
   {
     label: "Connect",
@@ -67,8 +69,8 @@ const capabilities = [
   {
     label: "Entertain",
     title: "Personality, expressed in motion",
-    copy: "A glance, tilt or playful reaction could give a small machine its own character. We’d begin with one gesture; voice, conversation and games remain ideas to test.",
-    features: "Proposed · One movement first · Voice & games later",
+    copy: "A glance, tilt or playful reaction could give a small machine its own character. Our proposed first experiment pairs an offline timer and physical button with one motor-driven head movement. Voice and games would come later.",
+    features: "Proposed · Timer and movement · Voice & games later",
   },
 ];
 chapter(
@@ -94,7 +96,9 @@ chapter(
     </div>`,
       )
       .join("")}
-  </div>`,
+  </div>
+  <p class="prototype-scope"><b>First milestone</b> · Offline timer, physical button and one motor for a head movement. The physical prototype has not been built.</p>
+  <button class="notes-link" data-notes="technical" aria-haspopup="dialog">Explore proposed design <span aria-hidden="true">↗</span></button>`,
   drag,
   "render",
 );
@@ -104,10 +108,10 @@ const evidence = [
     number: "700K+",
     metric: "Units sold, reported by Miko",
     detail:
-      "Miko’s About page reports 700K+ units sold; its franchise page says 1M+. The company’s figures differ, and neither gives an India sales split.",
+      "Miko’s About page reports 700K+ units sold. This company-reported total has no India sales breakdown or reporting period.",
     links: [
       ["Miko · About", "https://miko.ai/pages/about-us"],
-      ["Miko · Franchise page", "https://miko.ai/pages/partner-network"],
+      
     ],
   },
   {
@@ -142,7 +146,7 @@ chapter(
   "People already<br>buy <em>robots</em>",
   `<div class="demand-side">
      <h3>Could Dued earn a place in <em>everyday life?</em></h3>
-     <p class="demand-intro">Products already span learning, play and companionship. We’re testing what a small, expressive robot adds for adult students in India—beyond any single surface.</p>
+     <p class="demand-intro">Products already span learning, play and companionship. We want to test what an expressive desk companion adds for adult students in India compared with a timer or phone.</p>
    </div>
    <div class="evidence">${evidence
      .map(
@@ -159,7 +163,7 @@ chapter(
    <div class="opportunity-bar">
      <div>
        <small>First hypothesis · College students in India</small>
-       <p>We’d invite adult students to try an early physical interaction, then ask what they would choose to keep around and what they might pay. One movement is only a first experiment.</p>
+       <p>Our hypothesis is that a physical cue could make a study timer more appealing. We’d compare the same timer with a nod, a beep and students’ usual tools, then record repeat choices and reasons.</p>
      </div>
      <button id="compare" aria-haspopup="dialog">Explore competitors and alternatives ↗</button>
    </div>`,
@@ -191,7 +195,7 @@ chapter(
   5,
   "ERAATICS",
   `<p class="brand-line">Engineering <em>companionship</em></p>
-  <p class="brand-story">Dued is our concept for a miniature AI companion with expressive movement and personal memory. We’re an Indian robotics startup working toward a compact prototype with one saved preference and one responsive movement; our long-term ambition is a family of robots that can act as one.</p>
+  <p class="brand-story">We’re an Indian robotics venture developing Dued as a personal AI companion concept. Our first proposed build combines an offline timer, a button and one head movement. Personal memory and coordinated robots are longer-term research directions.</p>
   <div id="directions" role="group" aria-label="Explore our research directions">
     ${directions.map(([name], i) => `<button aria-pressed="${i === 0}" aria-controls="direction-${i}">${name}</button>`).join('<span aria-hidden="true">/</span>')}
   </div>
@@ -215,7 +219,7 @@ chapter(
   6,
   "What if they could<br><em>work together?</em>",
   `<p>Our long-term vision is for Dued and a family of small robots to share signals, coordinate and physically join into a larger form. The sequence is a concept animation; the system is not built.</p><small>Modular robotics · Long-term concept</small>`,
-  '<div class="relay"><small>Long-term concept</small><h3>Nine units, <em>one Dued</em></h3></div>',
+  '<div class="relay"><small>Long-term concept</small><h3>Nine units, <em>one concept</em></h3></div>',
   "render white",
   390,
 );
@@ -245,6 +249,7 @@ const loadScene = () => import("./robot.js")
     sceneCanvas.classList.remove("fallback");
     needsLayout = true;
     dirty = true;
+    scheduleFrame();
   })
   .catch(() => {
     sceneCanvas.classList.add("fallback");
@@ -265,6 +270,7 @@ const phone = matchMedia(
 function invalidate() {
   needsLayout = true;
   dirty = true;
+  scheduleFrame();
 }
 for (const ev of ["scroll", "resize", "pageshow"])
   addEventListener(ev, invalidate, { passive: true });
@@ -404,25 +410,31 @@ function layout(mobile, reduce) {
     canvas.classList.toggle("day", block.classList.contains("white"));
   }
 }
-let lastPaint = 0;
+let lastPaint = 0, frameHandle = 0;
+function scheduleFrame() {
+  if (!document.hidden && !frameHandle) frameHandle = requestAnimationFrame(frame);
+}
 function frame(time) {
-  const mobile = phone.matches,
-    reduce = motion.matches;
-  if (!document.hidden && needsLayout) layout(mobile, reduce);
+  frameHandle = 0;
+  const mobile = phone.matches, reduce = motion.matches;
+  if (needsLayout) layout(mobile, reduce);
   const interval = mobile ? 1000 / 24 : 1000 / 30;
-  if (!document.hidden && sceneId && draw && (!reduce || dirty) && time - lastPaint >= interval - 1) {
+  if (sceneId && draw && (!reduce || dirty) && (reduce || time - lastPaint >= interval - 1)) {
     draw(sceneId, fraction, state, reduce ? 0 : time / 1000, mobile, reduce);
     lastPaint = time;
     dirty = false;
   }
-  requestAnimationFrame(frame);
+  if (sceneId && draw && !reduce) scheduleFrame();
 }
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) invalidate();
+  if (document.hidden && frameHandle) {
+    cancelAnimationFrame(frameHandle);
+    frameHandle = 0;
+  } else if (!document.hidden) invalidate();
 });
 for (const ev of ["click", "keydown", "pointermove"])
-  document.addEventListener(ev, () => (dirty = true), { passive: true });
-requestAnimationFrame(frame);
+  document.addEventListener(ev, () => { dirty = true; scheduleFrame(); }, { passive: true });
+scheduleFrame();
 $("#contact").title = "priyanshbisht@gmail.com";
 const modal = $("dialog"),
   nav = $("nav");
@@ -436,7 +448,7 @@ function openDialog(title) {
 }
 $("#index").onclick = () => {
   $$("nav a").forEach((link, i) =>
-    link.toggleAttribute("aria-current", i + 1 === current),
+    i + 1 === current ? link.setAttribute("aria-current", "location") : link.removeAttribute("aria-current"),
   );
   nav.hidden = false;
   openDialog("Chapters");
@@ -476,19 +488,6 @@ $("#sound").onclick = async function () {
   this.setAttribute("aria-pressed", true);
   this.setAttribute("aria-label", "Sound on — click to turn off");
 };
-function switcher(id, fn) {
-  let active = -1,
-    buttons = $$("#" + id + " button");
-  function pick(i, force = false) {
-    if (active === i && !force) return;
-    active = i;
-    buttons.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
-    $("#" + id + "Text").innerHTML = fn(i);
-  }
-  buttons.forEach((b, i) => (b.onclick = () => pick(i, true)));
-  pick(0);
-  return pick;
-}
 $$(".drag").forEach((d) => {
   function rotate(a) {
     state.rotation = Math.max(-Math.PI, Math.min(Math.PI, a));
@@ -572,13 +571,38 @@ $("#open-terms").onclick = async () => {
           <div class="equity-offer"><strong>${data.equity}</strong><span>Proposed equity for the full six-month commitment</span></div>
         </section>
       </div>
-      <p class="valuation-note">${data.valuation}</p>
+      <p class="valuation-note">${data.valuation} This is an illustrative valuation on a post-money basis.</p>
+      <section class="funding-path">
+        <small>Development path</small>
+        <h3>From lab to first experiment</h3>
+        <div class="path-grid">
+          <article><small>Today</small><h4>Pre-prototype</h4><p>Mini AI lab, basic electronics and a proposed design. No physical Dued has been built.</p></article>
+          <article><small>With funding</small><h4>Build &amp; integrate</h4><p>Prepare the workspace, source parts and get targeted engineering support.</p></article>
+          <article><small>Target outcome</small><h4>Test &amp; learn</h4><p>A working bench experiment if integration succeeds, with test logs, failures and updated cost estimates.</p></article>
+        </div>
+      </section>
+      <section class="funding-allocation">
+        <small>Proposed use of funds</small>
+        <h3>Where the ₹3 lakh would go</h3>
+        <p>Illustrative planning allocations. Quotes and support rates are pending.</p>
+        <div class="allocation-list">${data.allocation.map(item => `<article><div><h4>${item.name}</h4><p>${item.output}</p><small>${item.quote}</small></div><strong>₹${item.amount.toLocaleString("en-IN")}</strong></article>`).join("")}</div>
+        <div class="allocation-total"><b>Planning total</b><strong>₹${data.allocation.reduce((sum, item) => sum + item.amount, 0).toLocaleString("en-IN")}</strong></div>
+      </section>
       <section class="private-roadmap">
         <div class="roadmap-title"><div><small>IF FUNDED</small><h3>Six-month roadmap</h3></div><p>Proposed milestones · timing depends on relocation, parts and funding.</p></div>
         <div id="proposal-months" role="group" aria-label="Select a roadmap month">${data.roadmap.map(({ month }, i) => `<button aria-pressed="${i === 0}" aria-controls="proposal-step">${month.slice(0, 3)}</button>`).join("")}</div>
         <div id="proposal-step" aria-live="polite"></div>
       </section>
-      <details class="proposal-details"><summary>Terms to agree</summary><p>${data.terms}</p><p>${data.reporting}</p></details>
+      <section class="funding-risks">
+        <small>Risks &amp; dependencies</small><h3>What could change the plan</h3>
+        <div class="path-grid">
+          <article><h4>Hardware &amp; power</h4><p>Check motor load, clearance and repeatability. Start with bench power. Battery operation needs separate validation.</p></article>
+          <article><h4>Integration &amp; cost</h4><p>Parts delays, software faults and cost overruns could move the schedule. Quote early, test in stages and retain a reserve.</p></article>
+          <article><h4>User value</h4><p>Students may prefer a simple timer. Compare cues and record repeat choices before deciding what to build next.</p></article>
+        </div>
+      </section>
+      <section class="funding-reporting"><h3>Monthly reporting</h3><p>${data.reporting}</p></section>
+      <details class="proposal-details"><summary>Terms to agree</summary><p>${data.terms}</p></details>
     </div>`;
     const monthButtons = $$("#proposal-months button");
     function showRoadmap(i) {
@@ -587,7 +611,7 @@ $("#open-terms").onclick = async () => {
       );
       const item = data.roadmap[i];
       $("#proposal-step").innerHTML =
-        `<div class="roadmap-step"><small>${item.month}</small><div><h4>${item.title}</h4><p>${item.plan}</p></div><div class="roadmap-check"><small>Decision check</small><p>${item.check}</p></div></div>`;
+        `<div class="roadmap-step"><small>${item.month}</small><div><h4>${item.title}</h4><p>${item.plan}</p></div><div class="roadmap-check"><small>Expected output</small><p>${item.output}</p><small>Evaluation</small><p>${item.check}</p><small>Dependency</small><p>${item.dependency}</p></div></div>`;
     }
     monthButtons.forEach(
       (button, i) => (button.onclick = () => showRoadmap(i)),
@@ -602,3 +626,5 @@ $("#dismiss").onclick = () => room.close();
 room.addEventListener("click", (e) => {
   if (e.target === room) room.close();
 });
+
+mountProjectNotes();

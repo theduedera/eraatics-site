@@ -10,7 +10,7 @@ export const comparisons = [
       ],
       [
         "Kubo Bot",
-        "The Indian team advertises focus sessions on its preorder page.",
+        "Its India-focused site advertises integrated focus timers and an offline desk companion.",
         "https://www.kubobot.com/",
       ],
       [
@@ -20,7 +20,7 @@ export const comparisons = [
       ],
       [
         "Sudo",
-        "Presence Labs advertises a programmable desk companion for preorder in India.",
+        "Presence Labs lists a conversational desk companion with an announced dispatch date.",
         "https://www.presencelabs.in/",
       ],
     ],
@@ -35,8 +35,8 @@ export const comparisons = [
       ],
       [
         "Eilik",
-        "Energize Lab lists a countdown timer on its expressive desktop robot.",
-        "https://www.energizelab.com/eilik/",
+        "Energize Lab lists countdown and Pomodoro timer functions for Eilik.",
+        "https://energizelab.com/supportview/eilik015",
       ],
       [
         "EMO and AIBI",
@@ -45,12 +45,12 @@ export const comparisons = [
       ],
       [
         "LOOI",
-        "A companion robot built around a smartphone.",
+        "Its maker describes a smartphone-based AI companion with voice and memory.",
         "https://looirobot.com/",
       ],
       [
         "Lumi One",
-        "Lumi-Numi describes a voice device with a display, notifications and timers.",
+        "Lumi-Numi describes a prototype with voice, notifications and timers.",
         "https://lumi-numi.com/one",
       ],
       [
