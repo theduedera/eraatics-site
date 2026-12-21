@@ -221,8 +221,8 @@ chapter(
 );
 chapter(
   7,
-  "Dued’s First<br><em>Prototype Launch.</em>",
-  `<small class="round">Target date · 31 March 2027</small>
+  "Dued’s First<br>Prototype Launch.<br><em>31 March 2027.</em>",
+  `<small class="round">Target launch</small>
   <div class="closing-actions">
     <button id="open-terms" class="action" aria-haspopup="dialog" aria-describedby="code-help">View funding proposal &amp; roadmap <span aria-hidden="true">→</span></button>
     <div id="code-help">Explore the proposal or <a id="contact" href="mailto:priyanshbisht@gmail.com?subject=ERAATICS%20investor%20enquiry">contact Priyansh ↗</a></div>

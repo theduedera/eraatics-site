@@ -4101,3 +4101,9 @@ header.light {
     font-size: 16px;
   }
 }
+
+@media (max-width: 800px) and (orientation: portrait) {
+  #investment h2 {
+    font-size: clamp(32px, 9vw, 68px);
+  }
+}
