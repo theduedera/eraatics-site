@@ -1,0 +1,48 @@
+{
+  "currentStage": "Dued is still a concept. We have a mini AI lab and basic electronics equipment. We want to relocate the lab, add tools and bring in technical support. Our current finances limit that next step.",
+  "monthly": "₹50,000",
+  "period": "January–June 2027",
+  "total": "₹3,00,000",
+  "equity": "20%",
+  "valuation": "If 20% is calculated post-money, ₹3,00,000 implies ₹12,00,000 pre-money and ₹15,00,000 post-money.",
+  "roadmap": [
+    {
+      "month": "January",
+      "title": "Move & map the bench",
+      "plan": "Relocate the mini AI lab, inventory current equipment, price the missing tools and speak with 6–8 adult students about the Dued concept and their study routines.",
+      "check": "Confirm the build scope and a parts budget before ordering."
+    },
+    {
+      "month": "February",
+      "title": "Prototype Dued’s first gesture",
+      "plan": "Use a development board, button and one motor to test an offline timer with Dued’s first head movement.",
+      "check": "Target 30 cycles with no resets or missed cues. Revise if the motor is noisy or unreliable."
+    },
+    {
+      "month": "March",
+      "title": "Register & reach out",
+      "plan": "Complete company registration and continue testing Dued’s motorised nod against a beep on the same rig. Map relevant government programmes and send initial enquiries about possible pilot or collaboration routes.",
+      "check": "Record registration and outreach responses. Treat any government collaboration as unconfirmed until agreed; keep the nod only if tests support it."
+    },
+    {
+      "month": "April",
+      "title": "Try Dued in supervised sessions",
+      "plan": "After a moving-parts and power review, invite 3–5 consenting adult students to try Dued’s timer and movement. Observe setup, missed cues and feedback.",
+      "check": "Fix safety concerns and missed cues before inviting repeat use."
+    },
+    {
+      "month": "May",
+      "title": "See if Dued earns a return",
+      "plan": "Invite participants back and compare Dued’s nod, a beep and each person’s usual timer. Record what they choose and why.",
+      "check": "Treat repeat choice as an early signal, not proof of lasting demand."
+    },
+    {
+      "month": "June",
+      "title": "Review the evidence on Dued",
+      "plan": "Update Dued’s parts and support costs, review failures and repeat choices, then decide whether to refine, continue or pause.",
+      "check": "Do not proceed without a workable cost path and a clear user reason to return."
+    }
+  ],
+  "terms": "This is a proposal for discussion. The 20% is proposed for the full ₹3,00,000 commitment. The equity basis, issuance timing, cap table, investor rights and treatment of missed or partial monthly payments need agreement. Funding and any equity issuance depend on incorporation and signed documents. No return is promised. Dates are targets and may move if the workspace relocation, equipment or support is delayed.",
+  "reporting": "Monthly updates would include spending, demonstrations, test failures, participant feedback and changes to the plan."
+}
