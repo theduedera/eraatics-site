@@ -4363,3 +4363,81 @@ header.light {
 }
 .bench-figure img { width: min(180px, 38%); height: auto; border-radius: 3px; }
 .bench-figure figcaption { font: 500 12px/1.5 var(--font-mono); }
+
+/* Full-frame founder portraits, cross-faded with scroll. */
+#founder .portrait-track {
+  position: absolute;
+  inset: 0 0 0 55%;
+  overflow: hidden;
+}
+#founder .portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: none;
+  mask-image: none;
+  background: #bcbcb9;
+}
+#founder .portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none;
+}
+#founder .portrait img:first-child { object-position: 50% 30%; }
+#founder .portrait img + img {
+  opacity: var(--portrait-mix, 0);
+  object-position: center;
+}
+.portrait-label {
+  position: absolute;
+  z-index: 1;
+  right: 20px;
+  bottom: 20px;
+  color: white;
+  background: #111b;
+  padding: 7px 11px;
+  font: 600 11px/1.3 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+@media (max-width: 800px) and (orientation: portrait),
+  (min-width: 801px) and (max-aspect-ratio: 4/5) {
+  #founder { min-height: 0; }
+  #founder .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: relative;
+    overflow: visible;
+    padding: 0;
+    gap: 0;
+  }
+  #founder .portrait-track {
+    position: relative;
+    inset: auto;
+    order: -1;
+    width: 100%;
+    height: 175svh;
+    overflow: visible;
+  }
+  #founder .portrait {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+  }
+  #founder article {
+    position: relative;
+    width: 100%;
+    padding: 76px var(--pad) 36px;
+    background: #f3f3f1;
+  }
+  #founder h2 { padding-top: 0; }
+  #founder .mission { margin-top: var(--space, 20px); }
+  .portrait-label { bottom: 16px; right: 16px; }
+}
+#founder .portrait img + img { display: block; }

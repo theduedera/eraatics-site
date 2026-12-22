@@ -49,7 +49,7 @@ chapter(
   <div class="founder-vision">The vision</div>
   <blockquote>“I want every Indian to own a personal robot, and India to be known for the intelligence it develops and the machines the world chooses to live with.”</blockquote>
   <button class="notes-link" data-notes="founder" aria-haspopup="dialog">Founder journey &amp; team <span aria-hidden="true">↗</span></button>`,
-  `<div class="portrait"><img loading="lazy" src="${import.meta.env.BASE_URL}priyansh.jpg" alt="Priyansh, founder of ERAATICS"><img loading="lazy" src="${import.meta.env.BASE_URL}visor.jpg" alt=""></div>`,
+  `<div class="portrait-track"><div class="portrait"><img src="${import.meta.env.BASE_URL}priyansh.jpg" alt="Priyansh, founder of ERAATICS"><img loading="lazy" src="${import.meta.env.BASE_URL}visor.jpg" alt=""><span class="portrait-label">Priyansh / Founder</span></div></div>`,
   "white",
   55,
 );
@@ -346,11 +346,13 @@ function layout(mobile, reduce) {
     $("#arrival h2").style.transform =
       "translateY(" + 12 * (1 - incoming) + "px)";
   }
-  const pFounder = reduce
-    ? 1
+  const portraitTrack = sections[1].querySelector(".portrait-track");
+  const trackBox = portraitTrack.getBoundingClientRect();
+  const pFounder = mobile
+    ? clamp(-trackBox.top / Math.max(1, trackBox.height - height))
     : clamp(-rects[1].top / Math.max(1, rects[1].height - height));
-  sections[1].style.setProperty("--fade", Math.max(0, 1 - pFounder * 3));
-  sections[1].style.setProperty("--zoom", 1 + (1 - pFounder) * 0.23);
+  const portraitProgress = clamp((pFounder - 0.12) / 0.65);
+  sections[1].style.setProperty("--portrait-mix", reduce ? Number(pFounder >= 0.5) : portraitProgress * portraitProgress * (3 - 2 * portraitProgress));
   const visionIndex = ids.indexOf("vision"),
     closingIndex = ids.indexOf("investment"),
     assemblyIndex = ids.indexOf("assembly");
