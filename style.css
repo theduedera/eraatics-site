@@ -4441,3 +4441,111 @@ header.light {
   .portrait-label { bottom: 16px; right: 16px; }
 }
 #founder .portrait img + img { display: block; }
+
+/* Keep the opening titles legible throughout the scroll transition. */
+#arrival .hero-titles {
+  position: relative;
+  overflow: visible;
+  padding: .06em 0;
+}
+#arrival .hero-titles h2 {
+  position: absolute;
+  inset: 0;
+  align-content: center;
+}
+#arrival .hero-titles h1, #arrival .hero-titles h2 {
+  will-change: transform;
+}
+#chapterSplash.show { animation-duration: .65s; }
+/* Reveal the second portrait without superimposing two faces. */
+#founder .portrait img + img {
+  opacity: 1;
+  clip-path: inset(0 0 0 calc((1 - var(--portrait-mix, 0)) * 100%));
+}
+#vision .relay h3 { font-size: clamp(24px, 3.2vw, 54px); }
+@media (max-width: 800px) and (orientation: portrait),
+  (min-width: 801px) and (max-aspect-ratio: 4/5) {
+  #vision .relay h3 { font-size: clamp(23px, 6vw, 44px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #arrival .hero-titles { overflow: visible; }
+  #arrival .hero-titles h1, #arrival .hero-titles h2 {
+    position: static;
+    transform: none !important;
+  }
+}
+
+/* Static concept renders when 3D is unavailable. */
+#scene.fallback {
+  --fallback-art: url("/fallback-arrival.webp");
+  --fallback-size: auto 92%;
+  --fallback-position: 88% center;
+  background-image: var(--fallback-art), radial-gradient(ellipse at 76% 47%, #26282b, #08090a 65%);
+  background-size: var(--fallback-size), cover;
+  background-position: var(--fallback-position), center;
+  background-repeat: no-repeat;
+}
+#scene.fallback[data-scene="systems"] {
+  --fallback-art: url("/fallback-systems.webp");
+  --fallback-size: auto 70%;
+}
+#scene.fallback[data-scene="assembly"] {
+  --fallback-art: url("/fallback-assembly.webp");
+  --fallback-size: auto 74%;
+}
+#scene.fallback[data-scene="vision"] {
+  --fallback-art: url("/fallback-vision.webp");
+  --fallback-size: auto 86%;
+  --fallback-position: center;
+}
+#scene.fallback[data-scene="investment"] {
+  --fallback-art: url("/fallback-investment.webp");
+  --fallback-size: auto 76%;
+}
+#scene.fallback.day {
+  background-image: var(--fallback-art), radial-gradient(ellipse at 70% 90%, #e4e4e1, #fafaf9 70%);
+}
+#scene.fallback[data-scene=""] { background-image: none; background-color: transparent; }
+@media (max-width: 800px) and (orientation: portrait),
+  (min-width: 801px) and (max-aspect-ratio: 4/5) {
+  #scene.fallback {
+    --fallback-size: min(100vw, 560px) auto;
+    --fallback-position: center bottom;
+  }
+  #scene.fallback[data-scene="systems"],
+  #scene.fallback[data-scene="assembly"],
+  #scene.fallback[data-scene="vision"],
+  #scene.fallback[data-scene="investment"] {
+    --fallback-size: auto 35%;
+    --fallback-position: center bottom 3%;
+  }
+}
+#scene.fallback.day {
+  background-size: var(--fallback-size), cover;
+  background-position: var(--fallback-position), center;
+}
+.fallback-caption { display: none; }
+#scene.fallback + main #vision .fallback-caption {
+  display: block;
+  position: absolute;
+  right: var(--pad);
+  bottom: 2svh;
+  color: #55585c;
+  font: 600 11px/1.4 var(--font-mono);
+  text-transform: uppercase;
+}
+#scene.fallback[data-scene="vision"] {
+  --fallback-size: auto 76%;
+  --fallback-position: 88% center;
+}
+@media (max-width: 800px) and (orientation: portrait),
+  (min-width: 801px) and (max-aspect-ratio: 4/5) {
+  #scene.fallback[data-scene="vision"] {
+    --fallback-size: auto 35%;
+    --fallback-position: center bottom 3%;
+  }
+  #scene.fallback + main #vision .fallback-caption {
+    top: 45%;
+    bottom: auto;
+  }
+}

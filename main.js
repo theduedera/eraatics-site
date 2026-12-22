@@ -25,7 +25,7 @@ function chapter(n, title, body = "", visual = "", classes = "", length = 0) {
 }
 chapter(
   1,
-  `<div class="hero-context"><strong>ERAATICS</strong><span>Indian robotics venture</span></div><h1>What if you could meet<br><em>yourself?</em></h1><h2>Meet Another<br><em>You</em></h2><p class="hero-description">Dued is our proposed personal AI companion. We’re at the pre-prototype stage.</p>`,
+  `<div class="hero-context"><strong>ERAATICS</strong><span>Indian robotics venture</span></div><div class="hero-titles"><h1>What if you could meet<br><em>yourself?</em></h1><h2>Meet Another<br><em>You</em></h2></div><p class="hero-description">Dued is our proposed personal AI companion. We’re at the pre-prototype stage.</p>`,
   "",
   `<div class="beam"></div><small class="arrival-caption">Dued · Concept visualization</small>`,
   "render",
@@ -219,7 +219,7 @@ chapter(
   6,
   "What if they could<br><em>work together?</em>",
   `<p>Our long-term vision is for Dued and a family of small robots to share signals, coordinate and physically join into a larger form. The sequence is a concept animation; the system is not built.</p><small>Modular robotics · Long-term concept</small>`,
-  '<div class="relay"><small>Long-term concept</small><h3>Nine units, <em>one concept</em></h3></div>',
+  '<div class="relay"><small>Long-term concept</small><h3 id="vision-phase">Individual units</h3></div><small class="fallback-caption">Static concept view</small>',
   "render white",
   390,
 );
@@ -320,7 +320,7 @@ function layout(mobile, reduce) {
     : clamp(-r.top / Math.max(1, r.height - height));
   const changed = n !== current;
   if (changed) {
-    if (current !== 0)
+    if (current !== 0 && n === current + 1)
       triggerSplash(["investment", "vision"].includes(section.id) ? 0 : n);
   }
   current = n;
@@ -337,15 +337,15 @@ function layout(mobile, reduce) {
   const pArrival = reduce
     ? 0
     : clamp(-rects[0].top / Math.max(1, rects[0].height - height));
-  {
-    const out = clamp((pArrival - 0.38) / 0.14),
-      incoming = clamp((pArrival - 0.52) / 0.14);
-    $("h1").style.opacity = 1 - out;
-    $("h1").style.transform = "translateY(" + -12 * out + "px)";
-    $("#arrival h2").style.opacity = incoming;
-    $("#arrival h2").style.transform =
-      "translateY(" + 12 * (1 - incoming) + "px)";
-  }
+  const titleProgress = reduce ? 0 : clamp((pArrival - 0.34) / 0.32);
+  const firstTitle = $("#arrival h1"), nextTitle = $("#arrival h2");
+  const showNext = titleProgress >= 0.5;
+  const emphasis = 1 - 0.18 * Math.sin(Math.PI * titleProgress);
+  firstTitle.style.transform = "translateY(" + (-8 * titleProgress) + "px)";
+  nextTitle.style.transform = "translateY(" + (8 * (1 - titleProgress)) + "px)";
+  firstTitle.style.opacity = showNext ? "0" : String(emphasis);
+  nextTitle.style.opacity = reduce ? "1" : showNext ? String(emphasis) : "0";
+  nextTitle.setAttribute("aria-hidden", String(!reduce && !showNext));
   const portraitTrack = sections[1].querySelector(".portrait-track");
   const trackBox = portraitTrack.getBoundingClientRect();
   const pFounder = mobile
@@ -365,9 +365,9 @@ function layout(mobile, reduce) {
   sections[visionIndex].querySelector("article").style.opacity = reduce
     ? 1
     : 1 - clamp((pVision - 0.045) / 0.085);
-  $(".relay").style.opacity = reduce
-    ? 0
-    : clamp((pVision - 0.15) / 0.09) * (1 - clamp((pVision - 0.36) / 0.11));
+  $(".relay").style.opacity = reduce ? 0 : clamp((pVision - 0.09) / 0.07);
+  const phaseLabel = pVision < 0.34 ? "Individual units" : pVision < 0.82 ? "Align & connect" : "Connected concept";
+  if ($("#vision-phase").textContent !== phaseLabel) $("#vision-phase").textContent = phaseLabel;
   const visible = (
     mobile &&
     index > assemblyIndex &&
@@ -382,6 +382,7 @@ function layout(mobile, reduce) {
       rects[i].bottom > 0,
   );
   sceneId = ids[visible];
+  canvas.dataset.scene = sceneId || "";
   // The closing pair shares one transparent canvas across two different backgrounds.
   sections[visionIndex].classList.toggle("covered", sceneId === "investment");
   sections[closingIndex].classList.toggle("covered", sceneId !== "investment");
@@ -418,6 +419,7 @@ function scheduleFrame() {
 }
 function frame(time) {
   frameHandle = 0;
+  if (document.querySelector("dialog[open]")) return;
   const mobile = phone.matches, reduce = motion.matches;
   if (needsLayout) layout(mobile, reduce);
   const interval = mobile ? 1000 / 24 : 1000 / 30;
@@ -428,6 +430,7 @@ function frame(time) {
   }
   if (sceneId && draw && !reduce) scheduleFrame();
 }
+document.addEventListener("close", invalidate, true);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && frameHandle) {
     cancelAnimationFrame(frameHandle);
@@ -461,35 +464,52 @@ modal.addEventListener("click", (e) => {
   if (e.target === modal) modal.close();
 });
 let audio;
-$("#sound").onclick = async function () {
-  if (!audio) audio = new AudioContext();
-  if (this.getAttribute("aria-pressed") === "true") {
-    await audio.suspend();
-    this.setAttribute("aria-pressed", false);
-    this.setAttribute("aria-label", "Sound off — click to turn on");
-    return;
-  }
-  await audio.resume();
-  if (!this.dataset.init) {
-    for (let f of [73.42, 110, 147.1, 220.3]) {
-      const osc = audio.createOscillator(),
-        gain = audio.createGain(),
-        lfo = audio.createOscillator(),
-        level = audio.createGain();
-      osc.frequency.value = f;
-      gain.gain.value = 0.019;
-      lfo.frequency.value = f / 1500;
-      level.gain.value = 0.013;
-      lfo.connect(level).connect(gain.gain);
-      osc.connect(gain).connect(audio.destination);
-      osc.start();
-      lfo.start();
+const soundButton = $("#sound");
+soundButton.onclick = async function () {
+  this.disabled = true;
+  try {
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    if (!AudioEngine) throw new Error("Audio unavailable");
+    if (!audio) audio = new AudioEngine();
+    if (this.getAttribute("aria-pressed") === "true") {
+      await audio.suspend();
+      this.setAttribute("aria-pressed", "false");
+      this.setAttribute("aria-label", "Sound off — click to turn on");
+      return;
     }
-    this.dataset.init = "1";
+    await audio.resume();
+    if (!this.dataset.init) {
+      for (const f of [73.42, 110, 147.1, 220.3]) {
+        const osc = audio.createOscillator(), gain = audio.createGain();
+        const lfo = audio.createOscillator(), level = audio.createGain();
+        osc.frequency.value = f;
+        gain.gain.value = 0.019;
+        lfo.frequency.value = f / 1500;
+        level.gain.value = 0.013;
+        lfo.connect(level).connect(gain.gain);
+        osc.connect(gain).connect(audio.destination);
+        osc.start();
+        lfo.start();
+      }
+      this.dataset.init = "1";
+    }
+    this.setAttribute("aria-pressed", "true");
+    this.setAttribute("aria-label", "Sound on — click to turn off");
+  } catch {
+    this.setAttribute("aria-pressed", "false");
+    this.setAttribute("aria-label", "Sound unavailable in this browser");
+    this.title = "Sound unavailable in this browser";
+  } finally {
+    this.disabled = false;
   }
-  this.setAttribute("aria-pressed", true);
-  this.setAttribute("aria-label", "Sound on — click to turn off");
 };
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && audio && soundButton.getAttribute("aria-pressed") === "true") {
+    audio.suspend().catch(() => {});
+    soundButton.setAttribute("aria-pressed", "false");
+    soundButton.setAttribute("aria-label", "Sound off — click to turn on");
+  }
+});
 $$(".drag").forEach((d) => {
   function rotate(a) {
     state.rotation = Math.max(-Math.PI, Math.min(Math.PI, a));

@@ -391,7 +391,7 @@ export function studio(canvas) {
       playful ? 0.82 + 0.15 * Math.sin(t * 4) : 0,
       damping,
     );
-    let focus = hero && !reduce ? Math.sin(p * pi) : 0;
+    let focus = hero && !reduce ? Math.sin(p * pi) * (mobile ? 0.22 : 1) : 0;
     e += 0.36 * focus;
     face.position.z = e * 2.25;
     shell.position.z = -e * 1.5;

@@ -24,6 +24,16 @@ try {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
       assert.equal(overflow, false, id + " horizontal overflow");
     }
+    await page.locator("#founder").evaluate(section => {
+      const track = section.querySelector(".portrait-track");
+      const mobile = matchMedia("(max-width: 800px) and (orientation: portrait), (min-width: 801px) and (max-aspect-ratio: 4/5)").matches;
+      const box = (mobile ? track : section).getBoundingClientRect();
+      scrollTo(0, scrollY + box.top + (box.height - innerHeight) * 0.85);
+    });
+    await page.waitForFunction(() => Number(getComputedStyle(document.querySelector("#founder")).getPropertyValue("--portrait-mix")) > 0.99);
+    assert.equal(await page.locator(".portrait img + img").evaluate(image => getComputedStyle(image).display), "block");
+    await page.locator("#vision").evaluate(section => scrollTo(0, section.offsetTop + (section.offsetHeight - innerHeight) * 0.9));
+    if (reducedMotion !== "reduce") await page.waitForFunction(() => document.querySelector("#vision-phase").textContent === "Connected concept");
     await page.locator("#index").click();
     assert.equal(await page.locator("dialog[open] nav a").count(), 7);
     await page.locator("dialog[open] nav a").nth(1).click();
@@ -68,4 +78,17 @@ try {
   }
 } finally {
   await browser.close();
+}
+
+const staticBrowser = await chromium.launch({ channel: "chrome", args: ["--disable-webgl"] });
+try {
+  const page = await staticBrowser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(base, { waitUntil: "networkidle" });
+  await page.locator("#vision").evaluate(section => scrollTo(0, section.offsetTop));
+  await page.locator('#scene.fallback[data-scene="vision"]').waitFor();
+  assert.equal(await page.locator("#vision .fallback-caption").isVisible(), true);
+  assert.match(await page.locator("#scene").evaluate(canvas => getComputedStyle(canvas).backgroundImage), /fallback-vision/);
+  console.log("Passed static 3D fallback");
+} finally {
+  await staticBrowser.close();
 }
