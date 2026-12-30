@@ -539,7 +539,7 @@ summary {
   width: 66%;
 }
 #attention h2,
-#investment h2,
+#closing h2,
 #comparison h2,
 #vision h2 {
   font-size: 4vw;
@@ -1012,7 +1012,7 @@ nav small {
   }
   h2,
   #attention h2,
-  #investment h2,
+  #closing h2,
   #comparison h2,
   #vision h2 {
     font-size: 9vw;
@@ -2533,20 +2533,20 @@ header.light {
 #roadmap.covered {
   background: #f5f5f4;
 }
-#investment.covered {
+#closing.covered {
   background: #070809;
 }
-#investment .stage {
+#closing .stage {
   min-height: 100svh;
   padding: 12svh var(--pad) 9svh;
 }
-#investment article {
+#closing article {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   width: 49%;
 }
-#investment .round {
+#closing .round {
   order: -1;
   color: #e2e3e5;
   font-size: clamp(12px, 1vw, 16px);
@@ -2561,16 +2561,16 @@ header.light {
   height: 6px;
   background: var(--accent);
 }
-#investment h2 {
+#closing h2 {
   font-size: clamp(36px, 4.45vw, 82px);
   margin: 22px 0 0;
   line-height: 1.08;
   letter-spacing: -0.05em;
 }
-#investment h2 em {
+#closing h2 em {
   color: #f6f7f9;
 }
-#investment p {
+#closing p {
   max-width: 36ch;
   margin: 18px 0 26px;
   line-height: 1.5;
@@ -2582,7 +2582,7 @@ header.light {
   gap: 16px;
   max-width: 100%;
 }
-#open-terms,
+#closing-contact,
 #terms form .action {
   margin: 0;
   border: 0;
@@ -2598,11 +2598,11 @@ header.light {
   padding: 18px 24px;
   transition: background 0.2s;
 }
-#open-terms span {
+#closing-contact span {
   font-size: 1.28em;
   line-height: 1;
 }
-#open-terms:hover,
+#closing-contact:hover,
 #terms form .action:hover {
   background: #ff986e;
 }
@@ -2673,29 +2673,29 @@ header.light {
 }
 @media (max-width: 800px) and (orientation: portrait),
   (min-width: 801px) and (max-aspect-ratio: 4/5) {
-  #investment .stage {
+  #closing .stage {
     padding-top: max(84px, 12svh);
     padding-bottom: 35svh;
   }
-  #investment article {
+  #closing article {
     width: 100%;
   }
-  #investment h2 {
+  #closing h2 {
     font-size: clamp(32px, 9.7vw, 58px);
     margin-top: 14px;
   }
-  #investment p {
+  #closing p {
     margin: 12px 0 18px;
     max-width: 34ch;
   }
-  #investment .round {
+  #closing .round {
     font-size: 11px;
   }
   .closing-actions {
     gap: 10px;
     width: min(100%, 390px);
   }
-  #open-terms {
+  #closing-contact {
     padding: 16px 18px;
     gap: 10px;
     font-size: 17px;
@@ -2708,10 +2708,10 @@ header.light {
   }
 }
 @media (max-width: 370px) {
-  #investment .stage {
+  #closing .stage {
     padding-top: 72px;
   }
-  #investment p {
+  #closing p {
     font-size: 16px;
     margin: 10px 0 14px;
   }
@@ -3564,30 +3564,30 @@ header.light {
 }
 
 /* Private funding proposal and gated roadmap */
-#investment .stage {
+#closing .stage {
   padding-top: 15svh;
   padding-bottom: 12svh;
 }
-#investment article {
+#closing article {
   width: min(56vw, 820px);
 }
-#investment .round {
+#closing .round {
   font-size: 11px;
   letter-spacing: 0.14em;
   color: #ff9a72;
 }
-#investment h2 {
+#closing h2 {
   font-size: clamp(48px, 6.1vw, 112px);
   letter-spacing: -0.075em;
   line-height: 0.98;
   margin: 25px 0 0;
 }
-#investment p {
+#closing p {
   font-size: clamp(17px, 1.28vw, 22px);
   margin: 22px 0 34px;
   max-width: 34ch;
 }
-#open-terms {
+#closing-contact {
   min-height: 92px;
   width: min(100%, 680px);
   padding: 28px 34px;
@@ -3841,21 +3841,21 @@ header.light {
 }
 @media (max-width: 800px) and (orientation: portrait),
   (min-width: 801px) and (max-aspect-ratio: 4/5) {
-  #investment .stage {
+  #closing .stage {
     padding-top: max(76px, 10svh);
     padding-bottom: clamp(16px, 3svh, 24px);
   }
-  #investment article {
+  #closing article {
     width: 100%;
   }
-  #investment h2 {
+  #closing h2 {
     font-size: clamp(48px, 12vw, 76px);
   }
-  #investment p {
+  #closing p {
     font-size: 16px;
     margin: 14px 0 24px;
   }
-  #open-terms {
+  #closing-contact {
     width: 100%;
     min-height: 88px;
     padding: 22px 20px;
@@ -4103,7 +4103,7 @@ header.light {
 }
 
 @media (max-width: 800px) and (orientation: portrait) {
-  #investment h2 {
+  #closing h2 {
     font-size: clamp(32px, 9vw, 68px);
   }
 }
@@ -4498,7 +4498,7 @@ header.light {
   --fallback-size: auto 86%;
   --fallback-position: center;
 }
-#scene.fallback[data-scene="investment"] {
+#scene.fallback[data-scene="closing"] {
   --fallback-art: url("/fallback-investment.webp");
   --fallback-size: auto 76%;
 }
@@ -4515,7 +4515,7 @@ header.light {
   #scene.fallback[data-scene="systems"],
   #scene.fallback[data-scene="assembly"],
   #scene.fallback[data-scene="vision"],
-  #scene.fallback[data-scene="investment"] {
+  #scene.fallback[data-scene="closing"] {
     --fallback-size: auto 35%;
     --fallback-position: center bottom 3%;
   }
@@ -4549,3 +4549,5 @@ header.light {
     bottom: auto;
   }
 }
+
+#closing-contact { text-decoration: none; }

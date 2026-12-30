@@ -5,11 +5,11 @@ const $ = (s) => document.querySelector(s),
 const state = { mode: 0, rotation: 0, system: 0, started: 0, cue: 0 };
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const names =
-  "The arrival|The founder|Product concept|Market & competition|Introducing ERAATICS|Long-term vision|Funding proposal & roadmap".split(
+  "The arrival|The founder|Product concept|Market & competition|Introducing ERAATICS|Long-term vision|Contact".split(
     "|",
   );
 const ids =
-  "arrival founder systems landscape assembly vision investment".split(" ");
+  "arrival founder systems landscape assembly vision closing".split(" ");
 const num = (i) => String(i).padStart(2, "0");
 const drag = `<div class="drag" tabindex="0" role="slider" aria-label="Rotate the Dued concept robot" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0"><small>↔ &nbsp; Dued concept · Drag to rotate</small></div>`;
 function chapter(n, title, body = "", visual = "", classes = "", length = 0) {
@@ -228,14 +228,13 @@ chapter(
   "Dued’s First<br>Prototype Launch<br><em>31 March 2027</em>",
   `<small class="round">Target launch</small>
   <div class="closing-actions">
-    <button id="open-terms" class="action" aria-haspopup="dialog" aria-describedby="code-help">View funding proposal &amp; roadmap <span aria-hidden="true">→</span></button>
-    <div id="code-help">Explore the proposal or <a id="contact" href="mailto:priyanshbisht@gmail.com?subject=ERAATICS%20investor%20enquiry">contact Priyansh ↗</a></div>
+    <a id="closing-contact" class="action" href="mailto:priyanshbisht@gmail.com?subject=ERAATICS%20enquiry">Contact Priyansh <span aria-hidden="true">↗</span></a>
   </div>`,
   "",
   "render",
 );
 // Keep the former closing link working without adding a second scroll stop.
-$("#investment").insertAdjacentHTML(
+$("#closing").insertAdjacentHTML(
   "beforeend",
   '<span id="conversation" aria-hidden="true"></span>',
 );
@@ -321,7 +320,7 @@ function layout(mobile, reduce) {
   const changed = n !== current;
   if (changed) {
     if (current !== 0 && n === current + 1)
-      triggerSplash(["investment", "vision"].includes(section.id) ? 0 : n);
+      triggerSplash(["closing", "vision"].includes(section.id) ? 0 : n);
   }
   current = n;
   header.classList.toggle(
@@ -354,7 +353,7 @@ function layout(mobile, reduce) {
   const portraitProgress = clamp((pFounder - 0.12) / 0.65);
   sections[1].style.setProperty("--portrait-mix", reduce ? Number(pFounder >= 0.5) : portraitProgress * portraitProgress * (3 - 2 * portraitProgress));
   const visionIndex = ids.indexOf("vision"),
-    closingIndex = ids.indexOf("investment"),
+    closingIndex = ids.indexOf("closing"),
     assemblyIndex = ids.indexOf("assembly");
   const pVision = reduce
     ? 1
@@ -384,18 +383,18 @@ function layout(mobile, reduce) {
   sceneId = ids[visible];
   canvas.dataset.scene = sceneId || "";
   // The closing pair shares one transparent canvas across two different backgrounds.
-  sections[visionIndex].classList.toggle("covered", sceneId === "investment");
-  sections[closingIndex].classList.toggle("covered", sceneId !== "investment");
+  sections[visionIndex].classList.toggle("covered", sceneId === "closing");
+  sections[closingIndex].classList.toggle("covered", sceneId !== "closing");
   if (sceneId) {
     const block = sections[visible],
       stage = block.firstElementChild;
     fraction = visible === index ? p : visible > index ? 0 : 1;
-    if (sceneId === "investment")
+    if (sceneId === "closing")
       fraction = reduce ? 1 : clamp(1 - (2 * rects[closingIndex].top) / height);
     const stageBox = stage.getBoundingClientRect();
     const offset = mobile
       ? stageBox.bottom - height
-      : sceneId === "investment"
+      : sceneId === "closing"
         ? stageBox.top
         : sceneId === "vision"
           ? Math.min(0, stageBox.top)
@@ -440,7 +439,6 @@ document.addEventListener("visibilitychange", () => {
 for (const ev of ["click", "keydown", "pointermove"])
   document.addEventListener(ev, () => { dirty = true; scheduleFrame(); }, { passive: true });
 scheduleFrame();
-$("#contact").title = "priyanshbisht@gmail.com";
 const modal = $("dialog"),
   nav = $("nav");
 $("#scene").addEventListener("webglcontextlost", () => {
@@ -543,6 +541,9 @@ abilityButtons.forEach((button, i) => {
     });
   };
 });
+if (["#investment", "#conversation"].includes(location.hash)) {
+  history.replaceState(null, "", "#closing");
+}
 if (
   (ids.includes(location.hash.slice(1)) ||
     ["#conversation", "#smaller-you", "#india", "#opportunity"].includes(
@@ -565,88 +566,5 @@ $("#compare").onclick = () => {
   comparison.scrollTop = 0;
 };
 comparison.querySelector("button").onclick = () => comparison.close();
-const room = document.createElement("dialog");
-room.id = "investor-room";
-room.setAttribute("aria-label", "Funding proposal");
-room.innerHTML = `<div class="row"><strong>Funding proposal</strong><button id="dismiss" aria-label="Close proposal">Close ×</button></div>
-<div id="terms"></div>`;
-document.body.append(room);
-const terms = $("#terms");
-$("#open-terms").onclick = async () => {
-  room.showModal();
-  terms.scrollTop = 0;
-  if (terms.querySelector(".proposal")) return;
-  terms.textContent = "Loading proposal…";
-  try {
-    const { default: data } = await import("./proposal.json");
-  terms.innerHTML = `<div class="proposal">
-      <div class="proposal-head">
-        <section class="proposal-stage">
-          <small>Our current stage · Founder-reported</small>
-          <h2>We have a mini lab. Next, a prototype</h2>
-          <p>${data.currentStage}</p>
-        </section>
-        <section class="proposal-ask" aria-label="Proposed funding ask">
-          <small>Our ask</small>
-          <h2>${data.monthly.replace(/\s*\/\s*month$/i, "")}<span> / month</span></h2>
-          <p>${data.period} <b>·</b> ${data.total} total</p>
-          <div class="equity-offer"><strong>${data.equity}</strong><span>Proposed equity for the full six-month commitment</span></div>
-        </section>
-      </div>
-      <p class="valuation-note">${data.valuation} This is an illustrative valuation on a post-money basis.</p>
-      <section class="funding-path">
-        <small>Development path</small>
-        <h3>From lab to first experiment</h3>
-        <div class="path-grid">
-          <article><small>Today</small><h4>Pre-prototype</h4><p>Mini AI lab, basic electronics and a proposed design. No physical Dued has been built.</p></article>
-          <article><small>With funding</small><h4>Build &amp; integrate</h4><p>Prepare the workspace, source parts and get targeted engineering support.</p></article>
-          <article><small>Target outcome</small><h4>Test &amp; learn</h4><p>A working bench experiment if integration succeeds, with test logs, failures and updated cost estimates.</p></article>
-        </div>
-      </section>
-      <section class="funding-allocation">
-        <small>Proposed use of funds</small>
-        <h3>Where the ₹3 lakh would go</h3>
-        <p>Illustrative planning allocations. Quotes and support rates are pending.</p>
-        <div class="allocation-list">${data.allocation.map(item => `<article><div><h4>${item.name}</h4><p>${item.output}</p><small>${item.quote}</small></div><strong>₹${item.amount.toLocaleString("en-IN")}</strong></article>`).join("")}</div>
-        <div class="allocation-total"><b>Planning total</b><strong>₹${data.allocation.reduce((sum, item) => sum + item.amount, 0).toLocaleString("en-IN")}</strong></div>
-      </section>
-      <section class="private-roadmap">
-        <div class="roadmap-title"><div><small>IF FUNDED</small><h3>Six-month roadmap</h3></div><p>Proposed milestones · timing depends on relocation, parts and funding.</p></div>
-        <div id="proposal-months" role="group" aria-label="Select a roadmap month">${data.roadmap.map(({ month }, i) => `<button aria-pressed="${i === 0}" aria-controls="proposal-step">${month.slice(0, 3)}</button>`).join("")}</div>
-        <div id="proposal-step" aria-live="polite"></div>
-      </section>
-      <section class="funding-risks">
-        <small>Risks &amp; dependencies</small><h3>What could change the plan</h3>
-        <div class="path-grid">
-          <article><h4>Hardware &amp; power</h4><p>Check motor load, clearance and repeatability. Start with bench power. Battery operation needs separate validation.</p></article>
-          <article><h4>Integration &amp; cost</h4><p>Parts delays, software faults and cost overruns could move the schedule. Quote early, test in stages and retain a reserve.</p></article>
-          <article><h4>User value</h4><p>Students may prefer a simple timer. Compare cues and record repeat choices before deciding what to build next.</p></article>
-        </div>
-      </section>
-      <section class="funding-reporting"><h3>Monthly reporting</h3><p>${data.reporting}</p></section>
-      <details class="proposal-details"><summary>Terms to agree</summary><p>${data.terms}</p></details>
-    </div>`;
-    const monthButtons = $$("#proposal-months button");
-    function showRoadmap(i) {
-      monthButtons.forEach((button, j) =>
-        button.setAttribute("aria-pressed", String(i === j)),
-      );
-      const item = data.roadmap[i];
-      $("#proposal-step").innerHTML =
-        `<div class="roadmap-step"><small>${item.month}</small><div><h4>${item.title}</h4><p>${item.plan}</p></div><div class="roadmap-check"><small>Expected output</small><p>${item.output}</p><small>Evaluation</small><p>${item.check}</p><small>Dependency</small><p>${item.dependency}</p></div></div>`;
-    }
-    monthButtons.forEach(
-      (button, i) => (button.onclick = () => showRoadmap(i)),
-    );
-    showRoadmap(0);
-    terms.scrollTop = 0;
-  } catch {
-    terms.textContent = "The proposal could not be loaded. Please try again.";
-  }
-};
-$("#dismiss").onclick = () => room.close();
-room.addEventListener("click", (e) => {
-  if (e.target === room) room.close();
-});
 
 mountProjectNotes();

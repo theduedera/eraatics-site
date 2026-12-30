@@ -359,7 +359,7 @@ export function studio(canvas) {
   return function draw(n, p, state, t, mobile, reduce) {
     if (n === "vision" && reduce) p = 0;
     const hero = n === "arrival",
-      end = n === "investment",
+      end = n === "closing",
       vision = n === "vision",
       macro = hero || end,
       day = !macro && n !== "systems";
