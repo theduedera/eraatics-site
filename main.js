@@ -228,7 +228,7 @@ chapter(
   "Dued’s First<br>Prototype Launch<br><em>31 March 2027</em>",
   `<small class="round">Target launch</small>
   <div class="closing-actions">
-    <a id="closing-contact" class="action" href="mailto:priyanshbisht@gmail.com?subject=ERAATICS%20enquiry">Contact Priyansh <span aria-hidden="true">↗</span></a>
+    <a id="closing-contact" class="action" href="mailto:priyanshbishtt@gmail.com?subject=ERAATICS%20enquiry">Contact Priyansh <span aria-hidden="true">↗</span></a>
   </div>`,
   "",
   "render",
