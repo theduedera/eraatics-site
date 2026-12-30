@@ -368,6 +368,9 @@ export function createFormation({
     size = lerp(size, Math.max(23, (mobile ? 28 : 31) / aspect), gather);
     size = lerp(size, Math.max(21, 15 / aspect), phase(0.63, 0.85));
     size = lerp(size, Math.max(19.3, 13.6 / aspect), finish);
+    // Leave room above the assembled robot for the phase label on wider screens.
+    const labelSpace = Math.min(1, Math.max(0, (aspect - 0.55) / 0.2));
+    size *= 1 + 0.2 * labelSpace * gather;
     const aimY =
       lerp(-2.31, 1.84, rise) - 0.95 * phase(0.24, 0.36) * (1 - rise);
     const high = wide * (1 - gather);
@@ -388,7 +391,7 @@ export function createFormation({
       h * aspect,
       h,
       -(mobile ? 0 : 0.236) * (1 - wide) * h * aspect,
-      -h * yOffset * (1 - gather),
+      -h * (yOffset * (1 - gather) + 0.095 * labelSpace * gather),
       h * aspect,
       h,
     );
